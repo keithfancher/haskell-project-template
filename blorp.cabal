@@ -21,8 +21,10 @@ extra-doc-files: CHANGELOG.md
 -- Extra source files to be distributed with the package, such as examples, or a tutorial module.
 extra-source-files:
 
+-- Settings shared between the library, app, and tests.
 common shared-settings
-  -- Note: GHC2024 requires GHC >= 9.10.1
+  -- Note: GHC2024 requires GHC >= 9.10.1.
+  -- This also affects the `base` dependency lower bound below.
   default-language: GHC2024
   ghc-options:
     -Wall
@@ -35,10 +37,11 @@ common shared-settings
     -Wpartial-fields
     -Wredundant-constraints
 
+  -- LANGUAGE extensions used by this package.
   default-extensions:
   --  OverloadedStrings
   build-depends:
-    base ^>=4.20.2.0
+    base >=4.20.2.0 && <5
 
 library
   -- Import common settings
@@ -51,7 +54,7 @@ library
   -- LANGUAGE extensions used by modules in this package.
   -- other-extensions:
   -- Other library packages from which modules are imported.
-  --build-depends:    base ^>=4.20.2.0
+  --build-depends:
   -- Directories containing source files.
   hs-source-dirs: src
 
