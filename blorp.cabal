@@ -43,6 +43,7 @@ library
   -- Modules exported by the library.
   exposed-modules: MyLib
   -- Modules included in this library but not exported.
+  -- See: https://github.com/tfausak/cabal-gild#discover !!!
   -- other-modules:
   -- LANGUAGE extensions used by modules in this package.
   -- other-extensions:
