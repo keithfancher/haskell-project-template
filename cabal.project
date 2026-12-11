@@ -1,4 +1,3 @@
 packages: .
-
 -- Latest "recommended" by ghcup, or the newest you're comfortable with:
 with-compiler: ghc-9.10.3
